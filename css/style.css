@@ -1,0 +1,253 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ── */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  background: #f0f4f8;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding-bottom: 72px;
+}
+
+/* ── Header ── */
+.app-header {
+  background: #14517a;
+  color: #fff;
+  padding: 14px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.app-header h1    { font-size: 24px; font-weight: 700; }
+.app-header small { display: block; font-size: 15px; opacity: .85; }
+
+/* ── Bottom nav ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #14517a;
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  z-index: 200;
+  box-shadow: 0 -2px 10px rgba(0,0,0,.25);
+}
+.bottom-nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  flex: 0 0 auto;
+  min-width: 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px 6px;
+  color: rgba(255,255,255,.65);
+  background: none;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 60px;
+  gap: 2px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s;
+}
+.nav-btn.active { color: #fff; background: rgba(255,255,255,.15); }
+.nav-btn .ni    { font-size: 22px; }
+
+/* ── Sections ── */
+.section        { display: none; padding: 16px; max-width: 600px; margin: 0 auto; }
+.section.active { display: block; }
+
+.section-title {
+  font-size: 26px; font-weight: 700; color: #14517a;
+  margin-bottom: 16px; padding-bottom: 10px;
+  border-bottom: 3px solid #14517a;
+}
+
+/* ── Card ── */
+.card {
+  background: #fff; border-radius: 14px; padding: 16px;
+  margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.card-title { font-size: 20px; font-weight: 700; color: #14517a; margin-bottom: 14px; }
+
+/* ── Forms ── */
+.form-group { margin-bottom: 14px; }
+
+label {
+  display: block; font-size: 15px; font-weight: 600;
+  color: #444; margin-bottom: 6px;
+}
+
+input, select, textarea {
+  width: 100%; padding: 12px 14px; font-size: 18px;
+  border: 2px solid #c8d2dc; border-radius: 9px;
+  background: #fafbfc; color: #1a1a1a; min-height: 48px;
+  transition: border-color .2s;
+  -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #14517a; outline: none; background: #fff;
+}
+textarea { min-height: 80px; resize: vertical; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 12px 18px; font-size: 18px; font-weight: 600;
+  border: none; border-radius: 9px; cursor: pointer; min-height: 50px;
+  transition: opacity .15s, transform .1s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active    { transform: scale(.97); }
+.btn-primary   { background: #14517a; color: #fff; width: 100%; }
+.btn-secondary { background: #6c757d; color: #fff; }
+.btn-export    { background: #e07b00; color: #fff; width: 100%; margin-top: 10px; }
+.btn-danger    { background: #c0392b; color: #fff; }
+
+/* ── Grid helpers ── */
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+/* ── Doctor card ── */
+.doctor-card {
+  background: linear-gradient(135deg, #14517a, #1e7ab8);
+  color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 16px;
+}
+.doctor-card .dc-name  { font-size: 22px; font-weight: 700; }
+.doctor-card .dc-info  { font-size: 16px; opacity: .9; margin-top: 4px; }
+.doctor-card .dc-phone {
+  font-size: 20px; font-weight: 700; margin-top: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.doctor-card .dc-phone a { color: #fff; text-decoration: none; }
+
+/* ── Profile view ── */
+.pf-field {
+  display: flex; padding: 11px 0;
+  border-bottom: 1px solid #f0f0f0; gap: 10px;
+}
+.pf-field:last-child { border-bottom: none; }
+.pf-label { font-size: 15px; font-weight: 600; color: #666; min-width: 120px; }
+.pf-value { font-size: 18px; color: #1a1a1a; flex: 1; }
+
+/* ── Vitals summary cards ── */
+.summary-cards {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 16px;
+}
+.summary-card {
+  background: #fff; border-radius: 12px; padding: 12px;
+  text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+.sc-label { font-size: 12px; color: #777; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.sc-value { font-size: 28px; font-weight: 700; margin: 4px 0; }
+.sc-sub   { font-size: 12px; color: #999; }
+
+/* ── BP colours ── */
+.bp-normal   { color: #1e8449; }
+.bp-elevated { color: #b7950b; }
+.bp-high     { color: #c0392b; }
+.bl-normal   { border-left: 5px solid #1e8449; }
+.bl-elevated { border-left: 5px solid #e6ac00; }
+.bl-high     { border-left: 5px solid #c0392b; }
+
+/* ── Status badges ── */
+.badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+}
+.badge-active  { background: #d5f0dd; color: #145a23; }
+.badge-onhold  { background: #fef3cd; color: #7d5a00; }
+.badge-stopped { background: #fce4e4; color: #7b1c1c; }
+
+/* ── Pain buttons ── */
+.pain-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 7px; margin: 8px 0 4px;
+}
+.pain-btn {
+  min-height: 54px; font-size: 20px; font-weight: 700;
+  border: 3px solid transparent; border-radius: 9px;
+  cursor: pointer; transition: transform .12s, box-shadow .12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.pain-btn.pg { background: #d5f0dd; color: #145a23; border-color: #a9d9b5; }
+.pain-btn.pa { background: #fef3cd; color: #7d5a00; border-color: #f5df8a; }
+.pain-btn.pr { background: #fce4e4; color: #7b1c1c; border-color: #f0b0b0; }
+.pain-btn.selected { transform: scale(1.12); box-shadow: 0 0 0 3px #14517a; }
+
+/* ── Mood buttons ── */
+.mood-row { display: flex; gap: 7px; flex-wrap: wrap; }
+.mood-btn {
+  flex: 1; min-width: 60px; min-height: 54px; font-size: 13px; font-weight: 600;
+  border: 2px solid #dee2e6; border-radius: 9px; background: #fff;
+  cursor: pointer; transition: all .13s;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; -webkit-tap-highlight-color: transparent;
+}
+.mood-btn .me  { font-size: 22px; }
+.mood-btn.selected { border-color: #14517a; background: #e4f0fa; }
+
+/* ── Log entries ── */
+.log-entry {
+  background: #fff; border-radius: 12px; padding: 14px;
+  margin-bottom: 10px; box-shadow: 0 1px 5px rgba(0,0,0,.08);
+}
+.le-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 8px;
+}
+.le-date { font-size: 14px; color: #777; font-weight: 600; }
+.le-name { font-size: 20px; font-weight: 700; }
+.del-btn {
+  background: none; border: none; color: #c0392b;
+  font-size: 21px; cursor: pointer; padding: 4px 8px;
+  min-height: 40px; line-height: 1; flex-shrink: 0;
+}
+.le-row  { font-size: 16px; color: #333; margin-bottom: 4px; }
+.le-note { font-size: 15px; color: #666; font-style: italic; margin-top: 4px; }
+
+/* ── Empty state ── */
+.empty    { text-align: center; padding: 36px 20px; color: #999; }
+.empty .ei { font-size: 50px; margin-bottom: 10px; }
+.empty p  { font-size: 17px; }
+
+/* ── Toast ── */
+#toast {
+  position: fixed; bottom: 82px; left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #222; color: #fff; padding: 11px 22px;
+  border-radius: 24px; font-size: 16px; opacity: 0;
+  transition: all .28s; z-index: 999;
+  pointer-events: none; white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── Swelling colours ── */
+.sw-none     { color: #1e8449; font-weight: 700; }
+.sw-mild     { color: #b7950b; font-weight: 700; }
+.sw-moderate { color: #e07b00; font-weight: 700; }
+.sw-severe   { color: #c0392b; font-weight: 700; }
+
+/* ── Pain inline colour ── */
+.pain-inline-g { color: #1e8449; font-size: 22px; font-weight: 700; }
+.pain-inline-a { color: #b7950b; font-size: 22px; font-weight: 700; }
+.pain-inline-r { color: #c0392b; font-size: 22px; font-weight: 700; }
+
+/* ── Hidden helper ── */
+.hidden { display: none !important; }
+
+/* ── Responsive tweak ── */
+@media (max-width: 360px) {
+  .pain-btn      { font-size: 17px; min-height: 48px; }
+  .summary-cards { grid-template-columns: 1fr 1fr; }
+}

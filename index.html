@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>MyCare – Knee Care</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="app-header">
+  <h1>🦵 MyCare</h1>
+  <small id="hdr-sub">Knee Care Manager</small>
+</header>
+
+<!-- ── Toast ── -->
+<div id="toast"></div>
+
+<!-- SECTION: PROFILE -->
+<section class="section active" id="section-profile">
+  <h2 class="section-title">👤 Profile</h2>
+
+  <div class="doctor-card">
+    <div class="dc-name">Dr. Aditya Jain</div>
+    <div class="dc-info">StepUp Joints, New Delhi</div>
+    <div class="dc-phone">📞 <a href="tel:7042787560">7042787560</a></div>
+  </div>
+
+  <div id="pf-view" class="card">
+    <div id="pf-display"></div>
+    <button class="btn btn-primary" style="margin-top:12px;" onclick="editProfile()">✏️ Edit Profile</button>
+  </div>
+
+  <div id="pf-edit" class="card hidden">
+    <div class="card-title">Edit Profile</div>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="p-name" placeholder="Patient's full name" autocomplete="name" />
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" id="p-age" placeholder="65" min="1" max="120" />
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <select id="p-gender">
+          <option value="Female">Female</option>
+          <option value="Male">Male</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Weight (kg)</label>
+      <input type="number" id="p-weight" placeholder="e.g. 65" step="0.1" />
+    </div>
+    <div class="form-group">
+      <label>Diagnosis</label>
+      <input type="text" id="p-diagnosis" placeholder="e.g. OA Knee B/L" />
+    </div>
+    <div class="form-group">
+      <label>Allergies</label>
+      <input type="text" id="p-allergies" placeholder="Drug / food allergies (or None)" />
+    </div>
+    <div class="form-group">
+      <label>Notes</label>
+      <textarea id="p-notes" placeholder="Any additional notes…"></textarea>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-primary" onclick="saveProfile()" style="flex:1;">💾 Save</button>
+      <button class="btn btn-secondary" onclick="cancelEditProfile()" style="flex:1;">✕ Cancel</button>
+    </div>
+  </div>
+
+  <button class="btn btn-export" onclick="exportData()">📤 Export All Data (Copy)</button>
+</section>
+
+<!-- SECTION: VITALS -->
+<section class="section" id="section-vitals">
+  <h2 class="section-title">❤️ Vitals Log</h2>
+
+  <div id="vitals-summary" class="summary-cards"></div>
+
+  <div class="card">
+    <div class="card-title">Add Reading</div>
+    <div class="form-group"><label>Date</label><input type="date" id="v-date" /></div>
+    <div class="row-2">
+      <div class="form-group"><label>BP Systolic</label><input type="number" id="v-sys" placeholder="130" min="60" max="260" /></div>
+      <div class="form-group"><label>BP Diastolic</label><input type="number" id="v-dia" placeholder="80" min="40" max="150" /></div>
+    </div>
+    <div class="row-2">
+      <div class="form-group"><label>Pulse (bpm)</label><input type="number" id="v-pulse" placeholder="72" min="30" max="220" /></div>
+      <div class="form-group"><label>Weight (kg)</label><input type="number" id="v-wt" placeholder="65" step="0.1" /></div>
+    </div>
+    <div class="form-group">
+      <label>Blood Sugar (mg/dL) <em style="font-weight:400;font-size:14px;">optional</em></label>
+      <input type="number" id="v-sugar" placeholder="100" />
+    </div>
+    <button class="btn btn-primary" onclick="addVital()">+ Add Reading</button>
+  </div>
+
+  <h3 style="font-size:19px;font-weight:700;color:#333;margin-bottom:10px;">Previous Readings</h3>
+  <div id="vitals-list"></div>
+</section>
+
+<!-- SECTION: PRESCRIPTIONS -->
+<section class="section" id="section-prescriptions">
+  <h2 class="section-title">📋 Prescriptions</h2>
+
+  <div class="card">
+    <div class="card-title">Add Prescription</div>
+    <div class="form-group"><label>Drug Name</label><input type="text" id="rx-name" placeholder="e.g. Cartoflex" /></div>
+    <div class="row-2">
+      <div class="form-group"><label>Strength</label><input type="text" id="rx-strength" placeholder="e.g. 500mg" /></div>
+      <div class="form-group">
+        <label>Form</label>
+        <select id="rx-form">
+          <option>Tablet</option><option>Capsule</option><option>Injection</option>
+          <option>Syrup</option><option>Cream/Gel</option><option>Drops</option>
+          <option>Patch</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Dosage &amp; Instructions</label><input type="text" id="rx-dosage" placeholder="e.g. 1 tablet once daily after food" /></div>
+    <div class="form-group"><label>Prescribed By</label><input type="text" id="rx-doctor" value="Dr. Aditya Jain" /></div>
+    <div class="row-2">
+      <div class="form-group"><label>Prescribed Date</label><input type="date" id="rx-date" /></div>
+      <div class="form-group"><label>Refill Date</label><input type="date" id="rx-refill" /></div>
+    </div>
+    <div class="form-group">
+      <label>Status</label>
+      <select id="rx-status">
+        <option value="active">Active</option>
+        <option value="onhold">On Hold</option>
+        <option value="stopped">Stopped</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="addPrescription()">+ Add Prescription</button>
+  </div>
+
+  <div id="prescriptions-list"></div>
+</section>
+
+<!-- SECTION: MEDICATIONS -->
+<section class="section" id="section-medications">
+  <h2 class="section-title">💊 Medications</h2>
+
+  <div class="card">
+    <div class="card-title">Add Medication</div>
+    <div class="form-group"><label>Medication Name</label><input type="text" id="med-name" placeholder="e.g. Caldikind Plus" /></div>
+    <div class="row-2">
+      <div class="form-group"><label>Dose</label><input type="text" id="med-dose" placeholder="e.g. 1 tablet" /></div>
+      <div class="form-group">
+        <label>Frequency</label>
+        <select id="med-freq">
+          <option value="Once daily (OD)">Once daily (OD)</option>
+          <option value="Twice daily (BD)">Twice daily (BD)</option>
+          <option value="Three times daily (TID)">Three times (TID)</option>
+          <option value="Four times daily (QID)">Four times (QID)</option>
+          <option value="At bedtime (HS)">Bedtime (HS)</option>
+          <option value="As needed (PRN)">As needed (PRN)</option>
+          <option value="Weekly">Weekly</option>
+          <option value="Monthly">Monthly</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label>Prescribed By</label><input type="text" id="med-doctor" value="Dr. Aditya Jain" /></div>
+    <div class="form-group"><label>Notes</label><textarea id="med-notes" placeholder="e.g. Take after food…"></textarea></div>
+    <button class="btn btn-primary" onclick="addMedication()">+ Add Medication</button>
+  </div>
+
+  <div id="medications-list"></div>
+</section>
+
+<!-- SECTION: EXERCISES -->
+<section class="section" id="section-exercises">
+  <h2 class="section-title">🏃 Exercises</h2>
+
+  <div class="card">
+    <div class="card-title">Add Exercise</div>
+    <div class="form-group"><label>Exercise Name</label><input type="text" id="ex-name" placeholder="e.g. Straight Leg Raise" /></div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>Category</label>
+        <select id="ex-cat">
+          <option>Strengthening</option><option>Stretching</option>
+          <option>Balance</option><option>Cardio</option>
+          <option>Range of Motion</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Frequency</label>
+        <select id="ex-freq">
+          <option>Daily</option><option>2x/week</option>
+          <option>3x/week</option><option>5x/week</option>
+          <option>As advised</option>
+        </select>
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="form-group"><label>Sets</label><input type="number" id="ex-sets" placeholder="3" min="1" /></div>
+      <div class="form-group"><label>Reps / Duration</label><input type="text" id="ex-reps" placeholder="10 / 30 sec" /></div>
+    </div>
+    <div class="form-group"><label>Notes</label><textarea id="ex-notes" placeholder="Technique tips, precautions…"></textarea></div>
+    <button class="btn btn-primary" onclick="addExercise()">+ Add Exercise</button>
+  </div>
+
+  <div id="exercises-list"></div>
+</section>
+
+<!-- SECTION: FOOD LOG -->
+<section class="section" id="section-food">
+  <h2 class="section-title">🥗 Food Log</h2>
+
+  <div class="card">
+    <div class="card-title">Log a Meal</div>
+    <div class="form-group"><label>Date</label><input type="date" id="food-date" /></div>
+    <div class="form-group">
+      <label>Meal Type</label>
+      <select id="food-meal">
+        <option>Breakfast</option><option>Mid-Morning Snack</option><option>Lunch</option>
+        <option>Evening Snack</option><option>Dinner</option><option>Bedtime Snack</option>
+      </select>
+    </div>
+    <div class="form-group"><label>What was eaten</label><textarea id="food-items" placeholder="e.g. 2 chapati, dal, sabzi, salad…"></textarea></div>
+    <div class="form-group"><label>Supplements taken</label><input type="text" id="food-supps" placeholder="e.g. Vitamin D, Calcium" /></div>
+    <div class="form-group"><label>Notes</label><textarea id="food-notes" placeholder="Any observations…"></textarea></div>
+    <button class="btn btn-primary" onclick="addFoodLog()">+ Log Meal</button>
+  </div>
+
+  <div id="food-list"></div>
+</section>
+
+<!-- SECTION: DAILY LOG -->
+<section class="section" id="section-daily">
+  <h2 class="section-title">📓 Daily Log</h2>
+
+  <div class="card">
+    <div class="card-title">Today's Entry</div>
+    <div class="form-group"><label>Date</label><input type="date" id="dl-date" /></div>
+
+    <div class="form-group">
+      <label>Pain Level &nbsp;<span style="font-size:14px;font-weight:400;color:#888;">1 = no pain · 10 = worst</span></label>
+      <div class="pain-grid" id="pain-grid"></div>
+      <input type="hidden" id="dl-pain" />
+    </div>
+
+    <div class="form-group">
+      <label>Mood</label>
+      <div class="mood-row" id="mood-row">
+        <button class="mood-btn" onclick="pickMood(this,'Great')"><span class="me">😊</span>Great</button>
+        <button class="mood-btn" onclick="pickMood(this,'Good')"><span class="me">🙂</span>Good</button>
+        <button class="mood-btn" onclick="pickMood(this,'Okay')"><span class="me">😐</span>Okay</button>
+        <button class="mood-btn" onclick="pickMood(this,'Low')"><span class="me">😔</span>Low</button>
+        <button class="mood-btn" onclick="pickMood(this,'Awful')"><span class="me">😢</span>Awful</button>
+      </div>
+      <input type="hidden" id="dl-mood" />
+    </div>
+
+    <div class="form-group">
+      <label>Swelling Level</label>
+      <select id="dl-swell" style="min-height:50px;">
+        <option value="">-- Select --</option>
+        <option>None</option><option>Mild</option>
+        <option>Moderate</option><option>Severe</option>
+      </select>
+    </div>
+
+    <div class="form-group"><label>Notes</label><textarea id="dl-notes" placeholder="How are you feeling? Any concerns?"></textarea></div>
+    <button class="btn btn-primary" onclick="addDailyLog()">+ Save Daily Log</button>
+  </div>
+
+  <h3 style="font-size:19px;font-weight:700;color:#333;margin-bottom:10px;">Previous Entries</h3>
+  <div id="daily-list"></div>
+</section>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="nav('profile',this)"><span class="ni">👤</span>Profile</button>
+  <button class="nav-btn" onclick="nav('vitals',this)"><span class="ni">❤️</span>Vitals</button>
+  <button class="nav-btn" onclick="nav('prescriptions',this)"><span class="ni">📋</span>Rx</button>
+  <button class="nav-btn" onclick="nav('medications',this)"><span class="ni">💊</span>Meds</button>
+  <button class="nav-btn" onclick="nav('exercises',this)"><span class="ni">🏃</span>Exercise</button>
+  <button class="nav-btn" onclick="nav('food',this)"><span class="ni">🥗</span>Food</button>
+  <button class="nav-btn" onclick="nav('daily',this)"><span class="ni">📓</span>Daily</button>
+</nav>
+
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/vitals.js"></script>
+<script src="js/prescriptions.js"></script>
+<script src="js/medications.js"></script>
+<script src="js/exercises.js"></script>
+<script src="js/food.js"></script>
+<script src="js/daily.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
