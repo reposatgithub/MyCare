@@ -22,11 +22,7 @@
 <section class="section active" id="section-profile">
   <h2 class="section-title">👤 Profile</h2>
 
-  <div class="doctor-card">
-    <div class="dc-name">Dr. Aditya Jain</div>
-    <div class="dc-info">StepUp Joints, New Delhi</div>
-    <div class="dc-phone">📞 <a href="tel:7042787560">7042787560</a></div>
-  </div>
+  <div id="doctor-card" class="doctor-card"></div>
 
   <div id="pf-view" class="card">
     <div id="pf-display"></div>
@@ -59,7 +55,7 @@
     </div>
     <div class="form-group">
       <label>Diagnosis</label>
-      <input type="text" id="p-diagnosis" placeholder="e.g. OA Knee B/L" />
+      <input type="text" id="p-diagnosis" placeholder="e.g. Knee Osteoarthritis" />
     </div>
     <div class="form-group">
       <label>Allergies</label>
@@ -68,6 +64,18 @@
     <div class="form-group">
       <label>Notes</label>
       <textarea id="p-notes" placeholder="Any additional notes…"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Doctor Name</label>
+      <input type="text" id="p-doc-name" placeholder="Doctor's full name" />
+    </div>
+    <div class="form-group">
+      <label>Clinic / Hospital</label>
+      <input type="text" id="p-doc-clinic" placeholder="Clinic / Hospital name" />
+    </div>
+    <div class="form-group">
+      <label>Doctor Phone</label>
+      <input type="tel" id="p-doc-phone" placeholder="e.g. 9876543210" autocomplete="off" />
     </div>
     <div style="display:flex;gap:10px;">
       <button class="btn btn-primary" onclick="saveProfile()" style="flex:1;">💾 Save</button>
@@ -112,7 +120,7 @@
 
   <div class="card">
     <div class="card-title">Add Prescription</div>
-    <div class="form-group"><label>Drug Name</label><input type="text" id="rx-name" placeholder="e.g. Cartoflex" /></div>
+    <div class="form-group"><label>Drug Name</label><input type="text" id="rx-name" placeholder="Drug name" /></div>
     <div class="row-2">
       <div class="form-group"><label>Strength</label><input type="text" id="rx-strength" placeholder="e.g. 500mg" /></div>
       <div class="form-group">
@@ -125,7 +133,7 @@
       </div>
     </div>
     <div class="form-group"><label>Dosage &amp; Instructions</label><input type="text" id="rx-dosage" placeholder="e.g. 1 tablet once daily after food" /></div>
-    <div class="form-group"><label>Prescribed By</label><input type="text" id="rx-doctor" value="Dr. Aditya Jain" /></div>
+    <div class="form-group"><label>Prescribed By</label><input type="text" id="rx-doctor" placeholder="Doctor name" /></div>
     <div class="row-2">
       <div class="form-group"><label>Prescribed Date</label><input type="date" id="rx-date" /></div>
       <div class="form-group"><label>Refill Date</label><input type="date" id="rx-refill" /></div>
@@ -150,7 +158,7 @@
 
   <div class="card">
     <div class="card-title">Add Medication</div>
-    <div class="form-group"><label>Medication Name</label><input type="text" id="med-name" placeholder="e.g. Caldikind Plus" /></div>
+    <div class="form-group"><label>Medication Name</label><input type="text" id="med-name" placeholder="Medication name" /></div>
     <div class="row-2">
       <div class="form-group"><label>Dose</label><input type="text" id="med-dose" placeholder="e.g. 1 tablet" /></div>
       <div class="form-group">
@@ -168,7 +176,7 @@
         </select>
       </div>
     </div>
-    <div class="form-group"><label>Prescribed By</label><input type="text" id="med-doctor" value="Dr. Aditya Jain" /></div>
+    <div class="form-group"><label>Prescribed By</label><input type="text" id="med-doctor" placeholder="Doctor name" /></div>
     <div class="form-group"><label>Notes</label><textarea id="med-notes" placeholder="e.g. Take after food…"></textarea></div>
     <button class="btn btn-primary" onclick="addMedication()">+ Add Medication</button>
   </div>

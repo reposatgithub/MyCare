@@ -2,6 +2,19 @@ function renderProfile() {
   const p = load('profile') || DEF_PROFILE;
   if (p.name) document.getElementById('hdr-sub').textContent = p.name;
 
+  // Doctor card
+  const dc = document.getElementById('doctor-card');
+  if (p.docName) {
+    dc.innerHTML = `
+      <div class="dc-name">${esc(p.docName)}</div>
+      ${p.docClinic ? `<div class="dc-info">${esc(p.docClinic)}</div>` : ''}
+      ${p.docPhone  ? `<div class="dc-phone">📞 <a href="tel:${esc(p.docPhone)}">${esc(p.docPhone)}</a></div>` : ''}`;
+    dc.classList.remove('hidden');
+  } else {
+    dc.innerHTML = '<div style="opacity:.7;font-size:15px;">No doctor added yet — tap Edit Profile to add</div>';
+    dc.classList.remove('hidden');
+  }
+
   const rows = [
     ['Name',      p.name      || '— tap Edit to set —'],
     ['Age',       p.age       ? p.age + ' years' : '—'],
@@ -29,6 +42,9 @@ function editProfile() {
   document.getElementById('p-diagnosis').value = p.diagnosis || '';
   document.getElementById('p-allergies').value = p.allergies || '';
   document.getElementById('p-notes').value     = p.notes     || '';
+  document.getElementById('p-doc-name').value   = p.docName   || '';
+  document.getElementById('p-doc-clinic').value = p.docClinic || '';
+  document.getElementById('p-doc-phone').value  = p.docPhone  || '';
   document.getElementById('pf-view').classList.add('hidden');
   document.getElementById('pf-edit').classList.remove('hidden');
 }
@@ -41,7 +57,10 @@ function saveProfile() {
     weight:    document.getElementById('p-weight').value.trim(),
     diagnosis: document.getElementById('p-diagnosis').value.trim(),
     allergies: document.getElementById('p-allergies').value.trim(),
-    notes:     document.getElementById('p-notes').value.trim()
+    notes:     document.getElementById('p-notes').value.trim(),
+    docName:   document.getElementById('p-doc-name').value.trim(),
+    docClinic: document.getElementById('p-doc-clinic').value.trim(),
+    docPhone:  document.getElementById('p-doc-phone').value.trim()
   });
   cancelEditProfile();
   renderProfile();

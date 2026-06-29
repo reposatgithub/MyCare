@@ -31,10 +31,11 @@ function exportData() {
 
   t += `--- PROFILE ---\n`;
   t += `Name:       ${profile.name      || 'Not set'}\n`;
-  t += `Age:        ${profile.age       || '65'} yrs  |  Gender: ${profile.gender || 'Female'}\n`;
+  t += `Age:        ${profile.age       || 'Not set'} yrs  |  Gender: ${profile.gender || 'Not set'}\n`;
   t += `Weight:     ${profile.weight    ? profile.weight + ' kg' : 'Not set'}\n`;
-  t += `Diagnosis:  ${profile.diagnosis || 'OA Knee B/L'}\n`;
-  t += `Doctor:     Dr. Aditya Jain  |  StepUp Joints, New Delhi  |  7042787560\n`;
+  t += `Diagnosis:  ${profile.diagnosis || 'Not set'}\n`;
+  const docParts = [profile.docName, profile.docClinic, profile.docPhone].filter(Boolean);
+  t += `Doctor:     ${docParts.length ? docParts.join('  |  ') : 'Not set'}\n`;
   t += `Allergies:  ${profile.allergies || 'None known'}\n`;
   t += `Notes:      ${profile.notes     || '—'}\n\n`;
 
